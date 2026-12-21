@@ -1,0 +1,87 @@
+# Open-Science Dual-Pocket MurC/MurD Ligase Virtual Screen
+
+![Open-Science Dual MurC/MurD Screen Summary](assets/mur_screen_summary.png)
+
+Control-gated computational enzymology benchmark and virtual screen targeting the conserved ATP-binding sites of bacterial **MurC** and **MurD** peptidoglycan ligases (*Pseudomonas aeruginosa*, *Acinetobacter baumannii*, *Escherichia coli*, and *Haemophilus influenzae*) with explicit counter-screening against 5 human off-targets (`CDK2`, `c-SRC`, `EGFR`, `CYP3A4`, `COX-2`).
+
+A two-stage funnel was used: a fast rigid-conformer pre-filter across **51,742 public compounds**, followed by independent, fully open flexible docking confirmation using **RCSB PDB**, **AlphaFold DB (`AF-Q9HW02-F1`)**, **RDKit**, **Meeko**, **AutoDock Vina (`exh=16`)** (480 Stage-A single-seed + 936 Stage-B 3-seed runs across all 12 pockets), **PubChem Chemical Vendors**, and **EuropePMC**. Released under **CC BY 4.0** for open reuse by the Open Source Antibiotics (OSA) Mur ligase consortium and the wider antimicrobial research community.
+
+> **Non-Clinical Research Disclaimer:** All candidates reported here are computational docking hypotheses intended solely for biochemical enzymatic testing (e.g., recombinant MurC/MurD ADP-Glo or Malachite Green assays) and medicinal chemistry hit-to-lead optimization. None has been experimentally validated as a MurC/MurD inhibitor or clinical antibacterial treatment in this work.
+
+---
+
+## 1. Key Finding: Structural Remediation of `6X9N` / `6X9F` (Relates to OSA `#114`)
+
+Initial redocking controls halted our first screening pass because the *P. aeruginosa* MurC crystal structures `6X9N` (2.25 Å, `AZ5595`) and `6X9F` (2.35 Å, `AZ8074`) each lack **162 C-terminal Domain 3 residues** (`REMARK 465`, leaving 7/30 and 7/26 ligand atoms solvent-exposed), and RCSB CCD / RDKit canonicalization assigns `AZ8074` (`UXP`) the hinge-incompatible `2H`-pyrazolopyrimidine tautomer (`8.243 Å` initial redocking RMSD).
+
+Completing Domain 3 via ATP-domain core superposition (`0.210 Å` / `0.197 Å` Cα RMSD) of AlphaFold full-length *P. aeruginosa* MurC (`AF-Q9HW02-F1`), rotating `CYS226`/`CYS219` thiol H away from the hinge donor, retaining conserved crystallographic hinge waters (`HOH A 649/659`), applying `1H`-pyrazolopyrimidine tautomerization, and adding full-length MurC crystals (`1P3D`, `2F00`) **passed 3 of 4 redocking controls (`< 1.5 Å`)** and sharply improved `6X9F`:
+
+### Redocking Controls (`AutoDock Vina exh=16`, 3 seeds, `< 1.5 Å` gate)
+
+| Receptor | Native Ligand | Vina Mean (±SD) | Top-1 RMSD | Gate Status |
+|---|---|---:|---:|---|
+| `1P3D` (*H. influenzae* full-length holo MurC + `UMA` + `2×Mn2+`) | `ANP` | `-11.52 ± 0.01` | **`0.993 Å`** | **PASS** |
+| `7TI7` (*A. baumannii* full-length holo MurD + `KCX198` + `Mg2+`) | `ADP` | `-9.84 ± 0.02` | **`1.253 Å`** | **PASS** |
+| `6X9N_MurC_Pa_Full` (`AF-Q9HW02` Dom3 + `CYS226-H` + `HOH 649/659`) | `AZ5595` | `-8.69 ± 0.01` | **`1.464 Å`** | **PASS** *(was `3.071 Å`)* |
+| `6X9F_MurC_Pa_Full` (`AF-Q9HW02` Dom3 + `CYS219-H` + `HOH 649` + `1H`) | `AZ8074` (`1H`) | `-8.70 ± 0.09` | `1.983 Å` (`1.559 Å` c#3) | **IMPROVED** *(was `8.243 Å`; still > `1.5 Å`)* |
+
+### Full 1,002-Compound Enrichment Disclosure (`2` MurC Actives vs. `1,000` Random Public Compounds)
+
+Enrichment was evaluated using only **2 MurC reference actives** (`AZ5595`, `AZ8074_1H`) embedded in 1,000 random public compounds (`n = 186` in the clean `PAINS=0, Brenk=0, MW 250–500` subset; `EF1% = 0.0×` across pockets, and human `1HCK` CDK2 reached `0.8995` clean AUROC, reflecting shared ATP-site character):
+
+- **Strong enrichment (`≥ 0.90` clean AUROC):** `7SY9` (*P. aeruginosa* apo MurD: clean AUROC **`0.9891`**, `EF5% = 20.7×`, all-1,002 `0.9730`), `2F00` (*E. coli* MurC: clean AUROC **`0.9783`**, `EF5% = 20.7×`, all-1,002 `0.9850`), `6X9F_Full` (clean `0.8913`, all-1,002 `0.9100`, `EF5% = 10.0×`).
+- **Weaker / below-gate enrichment (disclosed transparently):** `1P3D` (clean `0.7880`), `6X9N_Full` (clean `0.7364`, `EF5% = 0.0×`), `4UAG` (clean `0.6766`), and **`7TI7` holo MurD (clean `0.5707` — near random on the 2 MurC-specific actives)**. Full numbers for all 12 pockets are in [`data/remediated_controls_report.json`](data/remediated_controls_report.json).
+
+---
+
+## 2. Top Purchasable (`VEND:YES`) Dual-Pocket MurC/MurD Candidates
+
+From **51,742** public compounds (`14,479` passing `PAINS=0`, `Brenk=0`, non-reactive → `80` diverse scaffolds in Stage-A single-seed Vina `exh=16` → `24` finalists in Stage-B **3-seed AutoDock Vina `exh=16` across all 12 pockets = 936 runs**), **15** commercially purchasable (`VEND:YES`) hits showed positive best-orthologue docking margin (`ΔSel_max > 0`), `NIH = 0`, and **`0` bacterial MurC/MurD papers** on EuropePMC.
+
+> **Important Methodological Caveats:**
+> - **Best-orthologue margin (`ΔSel_max = Worst_Human − 0.5×[Best_MurC + Best_MurD]`):** This is an uncalibrated docking-score margin, not experimental selectivity. `Best_MurD` is consistently driven by holo **`7TI7`** (where clean MurC-active enrichment was `0.571`). Orthologue-mean margins are smaller (e.g., Empagliflozin `~0.0`), and small margins (`Cabotegravir +0.10`, `Omarigliptin +0.07`) lie well within Vina scoring noise (per-pocket seed SDs reach `0.50–0.90 kcal/mol` on flexible ligands).
+> - **Ligand preparation:** All ligands were docked in **neutral (uncharged)** states via standard RDKit/Meeko; basic amines (`Sumatriptan`, `Nebivolol`, `Gosogliptin`, `Omarigliptin`) should be re-checked at physiological pH 7.4 protonation. **Nebivolol** was docked with undefined stereocentres (`UHFFFAOYSA` in InChIKey). Only **Omarigliptin** carries a primary amine (Hergenrother `eNTRy` rule); `Gosogliptin` has favorable low `cLogP` / high `Fsp3` without a primary amine.
+
+### Track A — Cleanest Non-Kinase Repurposing & Natural-Product Leads
+
+| Compound (PubChem CID) | Regulatory Status | Known Human / Primary Target | Best MurC | Best MurD (`7TI7`) | Worst Human | `ΔSel_max` | `ΔSel_kin` | `LE` | MW / cLogP / Fsp3 |
+|---|---|---|---:|---:|---|---:|---:|---:|---|
+| **Empagliflozin** (`11949646`) | US FDA / EU / JP | SGLT2 (non-kinase β-C-glucoside) | **`-10.72`** | **`-10.47`** | `-9.19` (`3LN1`) | **`+1.40`** | **`+1.43`** | `0.34` | `451 / 1.61 / 0.48` |
+| **Sumatriptan** (`5358`) | US FDA (off-patent generic) | 5-HT1B/1D (non-kinase; check pH 7.4) | `-9.62` | `-8.80` | `-7.66` (`3LN1`) | **`+1.55`** | **`+2.13`** | **`0.46`** | `295 / 1.32 / 0.43` |
+| **Gosogliptin** (`11516136`) | Russia approved *(not US FDA)* | DPP-4 (low cLogP, high Fsp3; non-primary amine) | `-10.34` | `-8.66` | `-8.67` (`1HCK`) | **`+0.83`** | `+0.83` | `0.36` | `366 / 0.20 / 0.71` |
+| **Picotamide** (`4814`) | Italy / EU approved *(not US FDA)* | TXA2 synthase/receptor | `-10.50` | `-9.34` | `-9.25` (`3NXU`) | **`+0.67`** | `+1.16` | `0.35` | `376 / 2.35 / 0.14` |
+| **Nebivolol** (`71301`) | US FDA / EU | ADRB1 *(undefined stereo; check pH 7.4)* | `-10.84` | `-9.55` | `-9.55` (`3NXU`) | **`+0.65`** | `+0.96` | `0.35` | `405 / 2.36 / 0.46` |
+| **Scorzocreticin** (`10913129`) | Botanical natural product | None (natural isocoumarin) | `-10.13` | `-9.18` | `-9.17` (`3LN1`) | **`+0.48`** | `+0.67` | **`0.46`** | `286 / 2.56 / 0.19` |
+| **Cabotegravir** (`54713659`) | US FDA / EU | HIV-1 integrase (Mg2+ chelator; *within noise*) | `-10.49` | `-10.42` | `-10.36` (`3NXU`) | `+0.10` | `+0.75` | `0.36` | `405 / 0.96 / 0.32` |
+| **Omarigliptin** (`46209133`) | Japan approved *(not US FDA)* | DPP-4 (primary amine, eNTRy; *within noise*) | `-10.01` | `-8.94` | `-9.40` (`2SRC`) | `+0.07` | `+0.07` | `0.35` | `398 / 1.14 / 0.47` |
+
+*(Also in `data/mur_final_candidates_public.csv`: `Didesmethyl cariprazine` [`CID 11200383`, active metabolite, `+0.32`] and `Tofogliflozin` [`CID 46908929`, Japan-approved SGLT2 spiroketal, `+0.31`].)*
+
+### Track B — Known Kinase / PARP / ATP-Pocket Chemical Starting Scaffolds *(Hit-to-Lead SAR Only)*
+
+Disclosed transparently as **structural starting scaffolds** (not standalone repurposing drugs) due to known mammalian ATP/NAD+-binding activity:
+
+| Compound (PubChem CID) | Regulatory Status | Known Human Target | Best MurC | Best MurD (`7TI7`) | Worst Human | `ΔSel_max` | `ΔSel_kin` | `LE` |
+|---|---|---|---:|---:|---|---:|---:|---:|
+| **CID 6914568** (7-azaindole nicotinamide) | Synthetic probe | 7-Azaindole ATP-hinge scaffold | **`-12.35`** | **`-11.28`** | `-10.84` (`3NXU`) | **`+0.97`** | **`+2.22`** | `0.38` |
+| **CID 135566415** (morpholino-benzisoxazole) | Synthetic probe | Resorcinol-benzisoxazole (HSP90/ATP probe) | `-10.60` | `-9.10` | `-8.93` (`3LN1`) | **`+0.93`** | **`+1.22`** | `0.36` |
+| **Filgotinib** (`49831257`) | EU / UK / JP *(not US FDA)* | JAK1 kinase | **`-11.53`** | **`-10.19`** | `-10.05` (`3NXU`) | **`+0.81`** | **`+1.33`** | `0.36` |
+| **AT-7867** (`11175137`) | Synthetic probe | AKT1/2/3 & p70S6K kinase | `-10.55` | `-9.64` | `-9.33` (`3NXU`) | **`+0.77`** | **`+1.79`** | **`0.42`** |
+| **Niraparib** (`24958200`) | US FDA / EU | PARP1/2 oncology drug | `-10.62` | `-9.72` | `-9.48` (`3NXU`) | **`+0.69`** | `+0.86` | **`0.42`** |
+
+*Reference MurC controls on the exact same 12-pocket panel: `AZ5595` (`MurC -10.55`, `MurD -9.39`, `WorstHum -9.96`, `ΔSel_max = +0.00`, `ΔSel_kin = +0.83`); `AZ8074_1H` (`MurC -9.63`, `MurD -8.99`, `WorstHum -10.06`, `ΔSel_max = -0.75`, `ΔSel_kin = +0.84`).*
+
+---
+
+## 3. Repository Structure & Reproducibility
+
+Every Vina score in this repository can be reproduced directly using standard `AutoDock Vina` (`exh=16`, seeds `42, 137, 2026`) with the deposited receptors and box coordinates (raw Stage-1 pre-filter scores for the 51,742-compound library and human-pocket poses are not included):
+
+- [`receptors/`](receptors/) — All **12 prepared receptor `.pdbqt` files** (including Domain-3 grafted `6X9N_MurC_Pa_Full_rec.pdbqt` and `6X9F_MurC_Pa_Full_rec.pdbqt`) + [`receptors/box_coordinates.json`](receptors/box_coordinates.json) (`18×18×18 Å` box centers & Vina parameters).
+- [`poses/`](poses/) — **182** top-ranked AutoDock Vina `exh=16` docked poses (`.pdbqt`) across all 7 bacterial MurC/MurD pockets (`<InChIKey>_<PocketID>.pdbqt`, plus `REF_AZ5595_*` and `REF_AZ8074_1H_*`), plus **`poses/controls/`** containing all **4 cognate redocked control poses** (`1P3D_ANP`, `7TI7_ADP`, `6X9N_Full_AZ5595`, `6X9F_Full_AZ8074_1H`).
+- [`data/mur_final_candidates_public.csv`](data/mur_final_candidates_public.csv) — Finalist CSV of all 15 purchasable (`VEND:YES`) dual-pocket hits + 2 reference controls.
+- [`data/remediated_controls_report.json`](data/remediated_controls_report.json) — Machine-readable redocking RMSDs and full 12-pocket 1,002-compound enrichment control metrics.
+- [`data/final_24_audited.json`](data/final_24_audited.json) — Full 24-finalist JSON audit (3-seed Vina means/SDs, RDKit PAINS/Brenk/NIH checks, PubChem vendor status, and EuropePMC counts).
+- [`MUR_FINAL_SCREEN_REPORT.md`](MUR_FINAL_SCREEN_REPORT.md) — Detailed benchmark report and canonical SMILES/InChIKeys.
+- [`GITHUB_ISSUE_DRAFT.md`](GITHUB_ISSUE_DRAFT.md) — Concise summary drafted for the Open Source Antibiotics `murligase` repository.
+- [`LICENSE`](LICENSE) — Creative Commons Attribution 4.0 International (CC BY 4.0).

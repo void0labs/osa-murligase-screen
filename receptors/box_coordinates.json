@@ -1,0 +1,290 @@
+[
+  {
+    "pocket_id": "6X9N_MurC_Pa_Full",
+    "family": "MurC",
+    "is_bacterial_target": true,
+    "description": "P. aeruginosa MurC full-length (6X9N + AF_Q9HW02 Dom3 + CYS226-H + HOH649/659)",
+    "receptor_pdbqt": "receptors/6X9N_MurC_Pa_Full_rec.pdbqt",
+    "vina_box_center_A": [
+      -37.2,
+      22.272,
+      -66.59
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "6X9F_MurC_Pa_Full",
+    "family": "MurC",
+    "is_bacterial_target": true,
+    "description": "P. aeruginosa MurC full-length (6X9F + AF_Q9HW02 Dom3 + CYS219-H + HOH649)",
+    "receptor_pdbqt": "receptors/6X9F_MurC_Pa_Full_rec.pdbqt",
+    "vina_box_center_A": [
+      -37.351,
+      27.478,
+      -66.047
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "1P3D_MurC_Hi",
+    "family": "MurC",
+    "is_bacterial_target": true,
+    "description": "H. influenzae full-length holo MurC (ATP site + UMA + 2xMn2+)",
+    "receptor_pdbqt": "receptors/1P3D_MurC_Hi_rec.pdbqt",
+    "vina_box_center_A": [
+      19.591,
+      -1.099,
+      35.09
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "2F00_MurC_Ec",
+    "family": "MurC",
+    "is_bacterial_target": true,
+    "description": "E. coli full-length MurC (ATP site + Mg2+)",
+    "receptor_pdbqt": "receptors/2F00_MurC_Ec_rec.pdbqt",
+    "vina_box_center_A": [
+      8.54,
+      6.336,
+      20.131
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "7TI7_MurD_Ab",
+    "family": "MurD",
+    "is_bacterial_target": true,
+    "description": "A. baumannii full-length holo MurD (ATP site + Mg2+ + KCX198)",
+    "receptor_pdbqt": "receptors/7TI7_MurD_Ab_rec.pdbqt",
+    "vina_box_center_A": [
+      -19.391,
+      -11.319,
+      18.359
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "7SY9_MurD_Pa",
+    "family": "MurD",
+    "is_bacterial_target": true,
+    "description": "P. aeruginosa PAO1 full-length MurD (apo ATP site)",
+    "receptor_pdbqt": "receptors/7SY9_MurD_Pa_rec.pdbqt",
+    "vina_box_center_A": [
+      -47.715,
+      33.196,
+      62.044
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "4UAG_MurD_Ec",
+    "family": "MurD",
+    "is_bacterial_target": true,
+    "description": "E. coli full-length MurD (ATP site + UAG + KCX198)",
+    "receptor_pdbqt": "receptors/4UAG_MurD_Ec_rec.pdbqt",
+    "vina_box_center_A": [
+      30.241,
+      -14.265,
+      21.7
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "1HCK_CDK2_Hu",
+    "family": "Human",
+    "is_bacterial_target": false,
+    "description": "Human CDK2 kinase ATP site (+ Mg2+)",
+    "receptor_pdbqt": "receptors/1HCK_CDK2_Hu_rec.pdbqt",
+    "vina_box_center_A": [
+      100.541,
+      97.891,
+      81.717
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "2SRC_SRC_Hu",
+    "family": "Human",
+    "is_bacterial_target": false,
+    "description": "Human c-SRC kinase ATP site",
+    "receptor_pdbqt": "receptors/2SRC_SRC_Hu_rec.pdbqt",
+    "vina_box_center_A": [
+      16.972,
+      20.016,
+      58.818
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "6LUD_EGFR_Hu",
+    "family": "Human",
+    "is_bacterial_target": false,
+    "description": "Human EGFR kinase ATP site",
+    "receptor_pdbqt": "receptors/6LUD_EGFR_Hu_rec.pdbqt",
+    "vina_box_center_A": [
+      -49.731,
+      -0.039,
+      -18.22
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "3NXU_CYP3A4",
+    "family": "Human",
+    "is_bacterial_target": false,
+    "description": "Human CYP3A4 (+ heme)",
+    "receptor_pdbqt": "receptors/3NXU_CYP3A4_rec.pdbqt",
+    "vina_box_center_A": [
+      36.686,
+      -15.694,
+      29.691
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  },
+  {
+    "pocket_id": "3LN1_COX2_Hu",
+    "family": "Human",
+    "is_bacterial_target": false,
+    "description": "Human COX-2 off-target",
+    "receptor_pdbqt": "receptors/3LN1_COX2_Hu_rec.pdbqt",
+    "vina_box_center_A": [
+      30.989,
+      -22.284,
+      -16.507
+    ],
+    "vina_box_size_A": [
+      18.0,
+      18.0,
+      18.0
+    ],
+    "vina_scoring_function": "vina",
+    "vina_exhaustiveness": 16,
+    "vina_seeds": [
+      42,
+      137,
+      2026
+    ]
+  }
+]
