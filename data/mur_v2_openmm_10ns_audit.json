@@ -1,0 +1,1008 @@
+{
+  "version": "v2.0-erratum",
+  "date_utc": "2026-12-25",
+  "protocol_disclosure": {
+    "engine": "OpenMM 8.6.1 CUDA (mixed precision, velocity seed 42), LangevinMiddleIntegrator (310.0 K, 1.0 ps^-1 friction, 2.0 fs timestep, HMass = 1.5 amu, HBonds & all ligand X-H bonds constrained), MonteCarloBarostat (1.0 bar, 310.0 K, frequency 25 steps), PME electrostatics (0.9 nm cutoff).",
+    "protein_forcefield": "AMBER ff14SB (amber14-all.xml); hydrogens added via OpenMM Modeller.addHydrogens(pH=7.4).",
+    "water_and_ions": "TIP3P-FB explicit water (amber14/tip3pfb.xml), 0.70 nm box padding, 0.15 M NaCl; crystallographic waters within 16.0 A retained if >= 2.2 A from docked ligand heavy atoms (bulk solvent waters < 2.4 A from ligand removed prior to minimization).",
+    "ligand_parameterization": "RDKit MMFF94 partial charges (normalized to integer formal charge; Gasteiger fallback if needed), harmonic heavy-atom bonds (150,000-200,000 kJ/mol/nm^2), angles (250-350 kJ/mol/rad^2), ring/double-bond planar torsions (3.5-12.0 kJ/mol), and element-level GAFF-scale Lennard-Jones parameters (ELEM_LJ) with 1-2/1-3 exclusions and 1-4 scaling (0.8333 electrostatic, 0.5 LJ). NOTE: ff14SB + MMFF94/element-LJ is an unvalidated hybrid approximation, not OpenFF or GAFF2/AM1-BCC.",
+    "pocket_truncation_and_kcx198_caveat": "Receptors cropped to a 26.0 A residue shell around Vina box center (1-2 residue sequence micro-gaps healed; contiguous segments >= 3 residues capped with planar OXT + TER, leaving uncapped zwitterionic segment breaks at 26 A shell cuts). In 7TI7_MurD_Ab (MG = 1), modified carbamylated lysine KCX198 (-1 carbamate coordinating the active-site Mg2+ network) was stripped to standard LYS198 heavy atoms, which protonates at pH 7.4 to +1 ammonium adjacent to the harmonically restrained +2 Mg2+ ion. 6X9N_MurC_Pa_Full and 6X9F_MurC_Pa_Full contain 0 divalent metals (MG = 0).",
+    "equilibration_and_restraints": "2,000-step energy minimization -> 5 ps NVT @ 100 K (1.0 fs) -> 5 ps @ 310 K (1.0 fs) -> 100 ps @ 310 K (2.0 fs) under 400 kJ/mol/nm^2 positional restraints on protein C-alpha, Mg2+, and ligand heavy atoms -> 10.0 ns NPT production with inner pocket (C-alpha < 22.5 A from box center) and ligand completely unrestrained (k_rest = 0) and outer rim C-alpha (>= 22.5 A) + Mg2+ restrained at k_rim = 120 kJ/mol/nm^2.",
+    "rmsd_and_calibration_caveat": "n = 1 run (10.0 ns, sampled every 0.1 ns = 100 frames) per complex; ligand heavy-atom RMSD computed relative to the post-equilibration (t = 0 ns) frame after Kabsch alignment of inner-pocket C-alpha (< 22.5 A), averaged over 5.0-10.0 ns (checkpoints logged at 2.5, 5.0, 7.5, 10.0 ns; coordinate trajectories not deposited). Random low-ranked decoy negative controls have NOT yet been run (planned for v2.1 with OpenFF/GAFF2); wash-outs (>= 4.0 A) are strong negative evidence against a static pose, whereas survival (< 2.5 A, n = 1) in a rim-restrained shell is weak positive evidence.",
+    "threshold_and_calibration_caveat": "n = 1 run (10.0 ns, 100 frames at 0.1 ns) per complex; ligand heavy-atom RMSD computed vs post-equilibration (t = 0 ns) after inner-pocket C-alpha (< 22.5 A) Kabsch alignment, averaged over 5.0-10.0 ns (checkpoints logged at 2.5, 5.0, 7.5, 10.0 ns). The heuristic 2.5 A threshold was not pre-calibrated against score-matched decoys; Gosogliptin (2.33 A 5-10 ns mean, 3.23 A at 10.0 ns, max 3.72 A) exceeds the cognate AZ5595 control max (2.13 A) and is classified marginal/unresolved rather than held. 6X9N/6X9F (MG = 0) and 7TI7 (MG = 1, KCX198 -> LYS198) differ in metal content and local active-site charge, so dual stability partly reflects system-setup differences. Drift/dissociation is evidence against the docked pose (not proof against binding), while survival at n = 1 is weak evidence."
+  },
+  "rmsd_checkpoint_logs_16": [
+    {
+      "pocket_id": "6X9N_MurC_Pa_Full",
+      "label": "AZ5595 (Cognate MurC Control)",
+      "mol_id": "REF_AZ5595",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.25,
+      "lig_rmsd_A": 1.73,
+      "lig_rmsd_max_A": 2.13,
+      "min_pocket_A": 2.81,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 304,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 44589,
+      "ligand_total_atoms_with_H": 56,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.08,
+          "lig_heavy_rmsd_A": 1.85,
+          "min_pocket_dist_A": 2.76
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.3,
+          "lig_heavy_rmsd_A": 1.24,
+          "min_pocket_dist_A": 2.89
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.33,
+          "lig_heavy_rmsd_A": 2.0,
+          "min_pocket_dist_A": 2.89
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.17,
+          "lig_heavy_rmsd_A": 2.09,
+          "min_pocket_dist_A": 2.77
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "CONTROL_HELD_MD: consistent with (not proof of) Domain-3 graft in rim-restrained shell",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "(R)-enantiomer (crystal stereochemistry)",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/REF_AZ5595_6X9N_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9N_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "AZ8074_1H (Cognate MurC Control)",
+      "mol_id": "REF_AZ8074_1H",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.13,
+      "lig_rmsd_A": 1.81,
+      "lig_rmsd_max_A": 3.11,
+      "min_pocket_A": 2.79,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38599,
+      "ligand_total_atoms_with_H": 48,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.11,
+          "lig_heavy_rmsd_A": 1.19,
+          "min_pocket_dist_A": 2.77
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.18,
+          "lig_heavy_rmsd_A": 1.23,
+          "min_pocket_dist_A": 2.83
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.23,
+          "lig_heavy_rmsd_A": 1.26,
+          "min_pocket_dist_A": 2.72
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.23,
+          "lig_heavy_rmsd_A": 2.86,
+          "min_pocket_dist_A": 2.73
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "CONTROL_HELD_MD: consistent with (not proof of) 1H-tautomer + Domain-3 graft in rim-restrained shell",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "(S)-enantiomer, 1H-pyrazolopyrimidine tautomer",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/REF_AZ8074_1H_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "CID 6914568 (v1.0 Rank #1)",
+      "mol_id": "YJWJKKXGAPWLGT-UHFFFAOYSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.01,
+      "lig_rmsd_A": 5.21,
+      "lig_rmsd_max_A": 6.32,
+      "min_pocket_A": 2.88,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [4-methylpiperazine minor neutral microspecies]",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38606,
+      "ligand_total_atoms_with_H": 55,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.93,
+          "lig_heavy_rmsd_A": 4.54,
+          "min_pocket_dist_A": 2.76
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 0.92,
+          "lig_heavy_rmsd_A": 4.62,
+          "min_pocket_dist_A": 2.95
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 0.98,
+          "lig_heavy_rmsd_A": 4.61,
+          "min_pocket_dist_A": 3.02
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.27,
+          "lig_heavy_rmsd_A": 6.04,
+          "min_pocket_dist_A": 2.95
+        }
+      ],
+      "raw_2p5A_threshold_flag": "WASHED_OUT_UNSTABLE",
+      "erratum_interpretation": "WITHDRAWN_MD_WASHOUT: washed out of 6X9F MurC (5.21 A)",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/YJWJKKXGAPWLGT-UHFFFAOYSA-N_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "CID 6914568 (v1.0 Rank #1)",
+      "mol_id": "YJWJKKXGAPWLGT-UHFFFAOYSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.0,
+      "lig_rmsd_A": 2.39,
+      "lig_rmsd_max_A": 2.69,
+      "min_pocket_A": 2.85,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [4-methylpiperazine minor neutral microspecies]",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37468,
+      "ligand_total_atoms_with_H": 55,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.05,
+          "lig_heavy_rmsd_A": 2.05,
+          "min_pocket_dist_A": 2.9
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 0.9,
+          "lig_heavy_rmsd_A": 2.21,
+          "min_pocket_dist_A": 2.73
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 0.96,
+          "lig_heavy_rmsd_A": 1.83,
+          "min_pocket_dist_A": 2.91
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 0.95,
+          "lig_heavy_rmsd_A": 2.09,
+          "min_pocket_dist_A": 2.79
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_SINGLE_ENZYME_ONLY: failed dual stability in 6X9F MurC",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/YJWJKKXGAPWLGT-UHFFFAOYSA-N_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "Empagliflozin (v1.0 Repurposing)",
+      "mol_id": "OBWASQILIWPZMG-QZMOQZSNSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.34,
+      "lig_rmsd_A": 4.05,
+      "lig_rmsd_max_A": 4.62,
+      "min_pocket_A": 2.81,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38603,
+      "ligand_total_atoms_with_H": 58,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.22,
+          "lig_heavy_rmsd_A": 4.33,
+          "min_pocket_dist_A": 2.92
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.45,
+          "lig_heavy_rmsd_A": 4.23,
+          "min_pocket_dist_A": 2.81
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.46,
+          "lig_heavy_rmsd_A": 4.12,
+          "min_pocket_dist_A": 2.83
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.33,
+          "lig_heavy_rmsd_A": 4.03,
+          "min_pocket_dist_A": 2.86
+        }
+      ],
+      "raw_2p5A_threshold_flag": "WASHED_OUT_UNSTABLE",
+      "erratum_interpretation": "WITHDRAWN_MD_WASHOUT: washed out of 6X9F MurC (4.05 A)",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "clinical stereoisomer",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/OBWASQILIWPZMG-QZMOQZSNSA-N_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "Empagliflozin (v1.0 Repurposing)",
+      "mol_id": "OBWASQILIWPZMG-QZMOQZSNSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.02,
+      "lig_rmsd_A": 2.91,
+      "lig_rmsd_max_A": 3.63,
+      "min_pocket_A": 2.15,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37675,
+      "ligand_total_atoms_with_H": 58,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.97,
+          "lig_heavy_rmsd_A": 2.82,
+          "min_pocket_dist_A": 2.09
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.02,
+          "lig_heavy_rmsd_A": 2.97,
+          "min_pocket_dist_A": 2.21
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 0.96,
+          "lig_heavy_rmsd_A": 2.77,
+          "min_pocket_dist_A": 2.13
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.22,
+          "lig_heavy_rmsd_A": 3.13,
+          "min_pocket_dist_A": 2.11
+        }
+      ],
+      "raw_2p5A_threshold_flag": "MODERATE_ACTIVE_SITE_BOUND",
+      "erratum_interpretation": "BORDERLINE_DRIFT: 2.91 A mean (3.63 A max) in 7TI7 MurD; withdrawn due to MurC wash-out",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "clinical stereoisomer",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/OBWASQILIWPZMG-QZMOQZSNSA-N_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "Nebivolol (v1.0 Repurposing; undef. stereo)",
+      "mol_id": "KOHIRBRYDXPAMZ-UHFFFAOYSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.44,
+      "lig_rmsd_A": 1.35,
+      "lig_rmsd_max_A": 1.65,
+      "min_pocket_A": 2.96,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [secondary amine minor neutral microspecies]",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38608,
+      "ligand_total_atoms_with_H": 54,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.29,
+          "lig_heavy_rmsd_A": 1.34,
+          "min_pocket_dist_A": 2.82
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.46,
+          "lig_heavy_rmsd_A": 1.04,
+          "min_pocket_dist_A": 2.99
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.36,
+          "lig_heavy_rmsd_A": 1.42,
+          "min_pocket_dist_A": 3.03
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.75,
+          "lig_heavy_rmsd_A": 1.32,
+          "min_pocket_dist_A": 2.96
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_SINGLE_ENZYME_ONLY: failed dual stability in 7TI7 MurD",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "undefined stereocenters (UHFFFAOYSA)",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/KOHIRBRYDXPAMZ-UHFFFAOYSA-N_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "Nebivolol (v1.0 Repurposing; undef. stereo)",
+      "mol_id": "KOHIRBRYDXPAMZ-UHFFFAOYSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 0.98,
+      "lig_rmsd_A": 16.67,
+      "lig_rmsd_max_A": 25.46,
+      "min_pocket_A": 3.37,
+      "pocket_persist_pct": 98.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [secondary amine minor neutral microspecies]",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37341,
+      "ligand_total_atoms_with_H": 54,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.86,
+          "lig_heavy_rmsd_A": 7.21,
+          "min_pocket_dist_A": 3.1
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 0.9,
+          "lig_heavy_rmsd_A": 9.68,
+          "min_pocket_dist_A": 3.14
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 0.9,
+          "lig_heavy_rmsd_A": 21.76,
+          "min_pocket_dist_A": 3.74
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 0.96,
+          "lig_heavy_rmsd_A": 21.48,
+          "min_pocket_dist_A": 2.92
+        }
+      ],
+      "raw_2p5A_threshold_flag": "WASHED_OUT_UNSTABLE",
+      "erratum_interpretation": "WITHDRAWN_MD_DISSOCIATED: dissociated completely from 7TI7 MurD (16.67 A mean, 25.46 A max)",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "undefined stereocenters (UHFFFAOYSA)",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/KOHIRBRYDXPAMZ-UHFFFAOYSA-N_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "Gosogliptin (DPP-4; minor neutral microspecies)",
+      "mol_id": "QWEWGXUTRTXFRF-KBPBESRZSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.14,
+      "lig_rmsd_A": 1.64,
+      "lig_rmsd_max_A": 2.08,
+      "min_pocket_A": 2.89,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [minor neutral microspecies; dominant pH 7.4 +1 not yet run]",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38607,
+      "ligand_total_atoms_with_H": 50,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.11,
+          "lig_heavy_rmsd_A": 1.84,
+          "min_pocket_dist_A": 2.85
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.06,
+          "lig_heavy_rmsd_A": 1.66,
+          "min_pocket_dist_A": 2.78
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.13,
+          "lig_heavy_rmsd_A": 1.78,
+          "min_pocket_dist_A": 3.01
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.3,
+          "lig_heavy_rmsd_A": 1.67,
+          "min_pocket_dist_A": 2.94
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "UNRESOLVED_NEUTRAL_MD_ONLY: held as minor neutral species; dominant pH 7.4 +1 cation not yet simulated",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "clinical (S,S) stereoisomer",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/QWEWGXUTRTXFRF-KBPBESRZSA-N_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "Gosogliptin (DPP-4; minor neutral microspecies)",
+      "mol_id": "QWEWGXUTRTXFRF-KBPBESRZSA-N",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.04,
+      "lig_rmsd_A": 2.33,
+      "lig_rmsd_max_A": 3.72,
+      "min_pocket_A": 2.96,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v1.0_audit",
+      "protonation_state_washed": "neutral (0) [minor neutral microspecies; dominant pH 7.4 +1 not yet run]",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37820,
+      "ligand_total_atoms_with_H": 50,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.82,
+          "lig_heavy_rmsd_A": 1.93,
+          "min_pocket_dist_A": 2.78
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 0.84,
+          "lig_heavy_rmsd_A": 2.22,
+          "min_pocket_dist_A": 2.96
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.12,
+          "lig_heavy_rmsd_A": 2.25,
+          "min_pocket_dist_A": 2.77
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.11,
+          "lig_heavy_rmsd_A": 3.23,
+          "min_pocket_dist_A": 3.05
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "UNRESOLVED_NEUTRAL_MD_ONLY: 2.33 A mean but drifted to 3.23 A at 10.0 ns (max 3.72 A) as minor neutral species; +1 cation MD pending",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "clinical (S,S) stereoisomer",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/QWEWGXUTRTXFRF-KBPBESRZSA-N_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "CID 56743323 (v2.0 Hypothesis; ChemBridge)",
+      "mol_id": "CID56743323",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.22,
+      "lig_rmsd_A": 1.25,
+      "lig_rmsd_max_A": 1.82,
+      "min_pocket_A": 2.86,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0) [dominant microspecies; minority N2-H+ not run]",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38593,
+      "ligand_total_atoms_with_H": 51,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.09,
+          "lig_heavy_rmsd_A": 1.44,
+          "min_pocket_dist_A": 2.92
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.42,
+          "lig_heavy_rmsd_A": 1.35,
+          "min_pocket_dist_A": 2.88
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.24,
+          "lig_heavy_rmsd_A": 1.12,
+          "min_pocket_dist_A": 2.82
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.12,
+          "lig_heavy_rmsd_A": 1.19,
+          "min_pocket_dist_A": 2.93
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1: did not dissociate in n=1 shell run (separate system 38,593 atoms, MG=0); negative-control decoy pass rate unknown",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID56743323_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "CID 56743323 (v2.0 Hypothesis; ChemBridge)",
+      "mol_id": "CID56743323",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.05,
+      "lig_rmsd_A": 1.25,
+      "lig_rmsd_max_A": 1.96,
+      "min_pocket_A": 2.06,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0) [dominant microspecies; minority N2-H+ not run]",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 36999,
+      "ligand_total_atoms_with_H": 51,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.85,
+          "lig_heavy_rmsd_A": 1.1,
+          "min_pocket_dist_A": 2.15
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.07,
+          "lig_heavy_rmsd_A": 1.02,
+          "min_pocket_dist_A": 1.93
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.06,
+          "lig_heavy_rmsd_A": 1.1,
+          "min_pocket_dist_A": 2.11
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.07,
+          "lig_heavy_rmsd_A": 1.21,
+          "min_pocket_dist_A": 2.0
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1: did not dissociate in n=1 shell run (separate system 36,999 atoms, MG=1); negative-control decoy pass rate unknown",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID56743323_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "CID 146083681 (R)-enantiomer (v2.0 Hypothesis; Enamine)",
+      "mol_id": "CID146083681",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.36,
+      "lig_rmsd_A": 2.06,
+      "lig_rmsd_max_A": 2.55,
+      "min_pocket_A": 2.93,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38595,
+      "ligand_total_atoms_with_H": 50,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.2,
+          "lig_heavy_rmsd_A": 1.86,
+          "min_pocket_dist_A": 2.89
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.24,
+          "lig_heavy_rmsd_A": 1.83,
+          "min_pocket_dist_A": 3.18
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.43,
+          "lig_heavy_rmsd_A": 1.93,
+          "min_pocket_dist_A": 2.88
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.21,
+          "lig_heavy_rmsd_A": 1.98,
+          "min_pocket_dist_A": 2.86
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1: did not dissociate in n=1 shell run ((S)-enantiomer not simulated); negative-control decoy pass rate unknown",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "(R)-enantiomer (GJULWVSJSA-N; vendor stock typically racemic)",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID146083681_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "CID 146083681 (R)-enantiomer (v2.0 Hypothesis; Enamine)",
+      "mol_id": "CID146083681",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 0.89,
+      "lig_rmsd_A": 1.64,
+      "lig_rmsd_max_A": 2.18,
+      "min_pocket_A": 2.94,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0)",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37421,
+      "ligand_total_atoms_with_H": 50,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.87,
+          "lig_heavy_rmsd_A": 1.18,
+          "min_pocket_dist_A": 2.81
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 0.89,
+          "lig_heavy_rmsd_A": 1.21,
+          "min_pocket_dist_A": 2.86
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 0.94,
+          "lig_heavy_rmsd_A": 1.85,
+          "min_pocket_dist_A": 2.99
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 0.81,
+          "lig_heavy_rmsd_A": 2.01,
+          "min_pocket_dist_A": 2.93
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1: did not dissociate in n=1 shell run ((S)-enantiomer not simulated); negative-control decoy pass rate unknown",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "(R)-enantiomer (GJULWVSJSA-N; vendor stock typically racemic)",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID146083681_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "6X9F_MurC_Pa_Full",
+      "label": "CID 170984759 (v2.0 Hypothesis; Debye Scientific)",
+      "mol_id": "CID170984759",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.23,
+      "lig_rmsd_A": 1.67,
+      "lig_rmsd_max_A": 2.63,
+      "min_pocket_A": 2.97,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0) [morpholinium +1 not run]",
+      "shell_residues_kept": 322,
+      "full_receptor_residues": 447,
+      "catalytic_Mg2_count": 0,
+      "solvated_system_atoms": 38598,
+      "ligand_total_atoms_with_H": 53,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 1.33,
+          "lig_heavy_rmsd_A": 1.86,
+          "min_pocket_dist_A": 3.01
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.22,
+          "lig_heavy_rmsd_A": 1.27,
+          "min_pocket_dist_A": 3.01
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.19,
+          "lig_heavy_rmsd_A": 1.12,
+          "min_pocket_dist_A": 3.06
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.19,
+          "lig_heavy_rmsd_A": 2.17,
+          "min_pocket_dist_A": 3.01
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1_HIGH_RISK: did not dissociate in n=1 shell run; flat kinase-hinge/aggregation risk",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID170984759_6X9F_MurC_Pa_Full_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb"
+    },
+    {
+      "pocket_id": "7TI7_MurD_Ab",
+      "label": "CID 170984759 (v2.0 Hypothesis; Debye Scientific)",
+      "mol_id": "CID170984759",
+      "temp_K": 310.0,
+      "ns": 10.0,
+      "prot_rmsd_A": 1.04,
+      "lig_rmsd_A": 1.54,
+      "lig_rmsd_max_A": 2.24,
+      "min_pocket_A": 2.94,
+      "pocket_persist_pct": 100.0,
+      "cohort": "v2.0_12m_hypotheses",
+      "protonation_state_washed": "neutral (0) [morpholinium +1 not run]",
+      "shell_residues_kept": 347,
+      "full_receptor_residues": 431,
+      "catalytic_Mg2_count": 1,
+      "solvated_system_atoms": 37340,
+      "ligand_total_atoms_with_H": 53,
+      "checkpoints_ns": [
+        {
+          "ns": 2.5,
+          "prot_ca_rmsd_A": 0.89,
+          "lig_heavy_rmsd_A": 1.5,
+          "min_pocket_dist_A": 2.93
+        },
+        {
+          "ns": 5.0,
+          "prot_ca_rmsd_A": 1.0,
+          "lig_heavy_rmsd_A": 1.99,
+          "min_pocket_dist_A": 3.21
+        },
+        {
+          "ns": 7.5,
+          "prot_ca_rmsd_A": 1.06,
+          "lig_heavy_rmsd_A": 1.37,
+          "min_pocket_dist_A": 2.77
+        },
+        {
+          "ns": 10.0,
+          "prot_ca_rmsd_A": 1.21,
+          "lig_heavy_rmsd_A": 1.38,
+          "min_pocket_dist_A": 3.1
+        }
+      ],
+      "raw_2p5A_threshold_flag": "STABLE_ACTIVE_SITE_LOCK",
+      "erratum_interpretation": "HELD_UNCALIBRATED_N1_HIGH_RISK: did not dissociate in n=1 shell run; flat kinase-hinge/aggregation risk",
+      "openmm_version": "8.6.1",
+      "velocity_init_seed": 42,
+      "stereo_simulated": "achiral",
+      "starting_ligand_sdf": "poses/md_ligands_sdf/CID170984759_7TI7_MurD_Ab_MDstart.sdf",
+      "starting_pocket_shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb"
+    }
+  ],
+  "pocket_shell_definitions": {
+    "6X9N_MurC_Pa_Full": {
+      "shell_pdb": "receptors/md_shell26_pdbs/6X9N_MurC_Pa_Full_shell26_prot.pdb",
+      "box_center_A": [
+        -37.2,
+        22.272,
+        -66.59
+      ],
+      "n_shell_residues": 304,
+      "shell_residue_ranges": [
+        "104-112",
+        "116-150",
+        "152-155",
+        "166-207",
+        "209-249",
+        "251-263",
+        "265-273",
+        "275-317",
+        "320-329",
+        "338-405",
+        "411-416",
+        "420-426",
+        "448-464"
+      ],
+      "n_inner_unrestrained_CA_lt_22p5A": 203,
+      "n_rim_restrained_CA_ge_22p5A": 101,
+      "rim_restrained_residue_ranges": [
+        "104-112",
+        "116",
+        "138-145",
+        "152-155",
+        "166",
+        "176-177",
+        "179-182",
+        "184",
+        "200",
+        "215-221",
+        "237-238",
+        "240-242",
+        "273",
+        "275-277",
+        "303-309",
+        "327-329",
+        "338-339",
+        "363-365",
+        "367",
+        "375-376",
+        "379",
+        "393-405",
+        "411-416",
+        "420-426",
+        "448-449",
+        "451",
+        "458-459",
+        "461-464"
+      ],
+      "retained_Mg2_residues": [],
+      "retained_crystal_HOH_count_before_clash_prune": 2
+    },
+    "6X9F_MurC_Pa_Full": {
+      "shell_pdb": "receptors/md_shell26_pdbs/6X9F_MurC_Pa_Full_shell26_prot.pdb",
+      "box_center_A": [
+        -37.351,
+        27.478,
+        -66.047
+      ],
+      "n_shell_residues": 322,
+      "shell_residue_ranges": [
+        "97-105",
+        "109-143",
+        "145-148",
+        "157-200",
+        "202-242",
+        "244-256",
+        "258-266",
+        "268-310",
+        "313-322",
+        "330-424",
+        "441-459"
+      ],
+      "n_inner_unrestrained_CA_lt_22p5A": 215,
+      "n_rim_restrained_CA_ge_22p5A": 107,
+      "rim_restrained_residue_ranges": [
+        "97-105",
+        "109",
+        "131-138",
+        "145-148",
+        "157-159",
+        "169",
+        "173",
+        "175",
+        "177",
+        "193",
+        "208-214",
+        "231",
+        "233-235",
+        "266",
+        "268-270",
+        "296-302",
+        "321-322",
+        "330-331",
+        "356-358",
+        "368",
+        "386-424",
+        "441-442",
+        "454-459"
+      ],
+      "retained_Mg2_residues": [],
+      "retained_crystal_HOH_count_before_clash_prune": 1
+    },
+    "7TI7_MurD_Ab": {
+      "shell_pdb": "receptors/md_shell26_pdbs/7TI7_MurD_Ab_shell26_prot.pdb",
+      "box_center_A": [
+        -19.391,
+        -11.319,
+        18.359
+      ],
+      "n_shell_residues": 347,
+      "shell_residue_ranges": [
+        "71-78",
+        "94-100",
+        "106-139",
+        "141-147",
+        "154-221",
+        "225-447"
+      ],
+      "n_inner_unrestrained_CA_lt_22p5A": 231,
+      "n_rim_restrained_CA_ge_22p5A": 116,
+      "rim_restrained_residue_ranges": [
+        "71-72",
+        "75-78",
+        "94-100",
+        "106",
+        "128-135",
+        "144-147",
+        "154",
+        "166-173",
+        "203-207",
+        "220-221",
+        "225-226",
+        "236-238",
+        "244-249",
+        "255-258",
+        "286-292",
+        "312-316",
+        "343-346",
+        "373-374",
+        "380",
+        "382-384",
+        "386-388",
+        "390-415",
+        "428-429",
+        "442-447"
+      ],
+      "retained_Mg2_residues": [
+        901
+      ],
+      "retained_crystal_HOH_count_before_clash_prune": 0
+    }
+  }
+}

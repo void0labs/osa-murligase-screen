@@ -1,6 +1,11 @@
 # Open-Science Dual-Pocket MurC/MurD Ligase Virtual Screen
 
+> ### ⚠️ `v2.0` Erratum (`2026-12-25`) — Computational Predictions for Empagliflozin, Nebivolol, CID 6914568, and Omarigliptin Withdrawn
+> Follow-up `10.0 ns` (`310 K`) explicit-water MD (`OpenMM 8.6.1`, `n = 1`) and `pH 7.4` protonation checks (`Dimorphite-DL`) found that the docked poses of **CID 6914568** (`5.21 Å` drift in `6X9F` MurC), **Empagliflozin** (`4.05 Å` in `6X9F`), and **Nebivolol** (`16.67 Å` dissociation in `7TI7` MurD) failed a stability screen, and **Omarigliptin** lost docking selectivity at `pH 7.4`. **Gosogliptin** is marked **marginal / unresolved** (simulated only as its minor neutral species, drifting to `3.23 Å` by `10 ns` in `7TI7`; dominant `+1` form not yet simulated), and the other 10 `v1.0` picks have no MD evidence (static docking only).
+> - **Why `v2.0` & What's New ([`ERRATA.md`](ERRATA.md)):** Full `2.5–10.0 ns` RMSD checkpoint logs ([`data/mur_v2_openmm_10ns_audit.json`](data/mur_v2_openmm_10ns_audit.json)), starting 26 Å shell PDBs ([`receptors/md_shell26_pdbs/`](receptors/md_shell26_pdbs/)), explicit-H ligand `.sdf` files ([`poses/md_ligands_sdf/`](poses/md_ligands_sdf/)), force-field/shell/`KCX198` limitations, additive status columns in [`data/mur_final_candidates_public.csv`](data/mur_final_candidates_public.csv), archived unvalidated `12.03M` hypotheses ([`data/mur_v2_12m_hypotheses.csv`](data/mur_v2_12m_hypotheses.csv)), and [`SHA256SUMS.txt`](SHA256SUMS.txt). The `v1.0` text below is retained intact for provenance.
+
 ![Open-Science Dual MurC/MurD Screen Summary](assets/mur_screen_summary.png)
+*Historical `v1.0` (`2026-12-21`) static-docking summary figure retained intact for provenance — superseded by the `v2.0` Erratum above (`Empagliflozin`, `CID 6914568`, `Nebivolol`, and `Omarigliptin` are withdrawn; do not order).*
 
 Control-gated computational enzymology benchmark and virtual screen targeting the conserved ATP-binding sites of bacterial **MurC** and **MurD** peptidoglycan ligases (*Pseudomonas aeruginosa*, *Acinetobacter baumannii*, *Escherichia coli*, and *Haemophilus influenzae*) with explicit counter-screening against 5 human off-targets (`CDK2`, `c-SRC`, `EGFR`, `CYP3A4`, `COX-2`).
 
@@ -77,11 +82,15 @@ Disclosed transparently as **structural starting scaffolds** (not standalone rep
 
 Every Vina score in this repository can be reproduced directly using standard `AutoDock Vina` (`exh=16`, seeds `42, 137, 2026`) with the deposited receptors and box coordinates (raw Stage-1 pre-filter scores for the 51,742-compound library and human-pocket poses are not included):
 
-- [`receptors/`](receptors/) — All **12 prepared receptor `.pdbqt` files** (including Domain-3 grafted `6X9N_MurC_Pa_Full_rec.pdbqt` and `6X9F_MurC_Pa_Full_rec.pdbqt`) + [`receptors/box_coordinates.json`](receptors/box_coordinates.json) (`18×18×18 Å` box centers & Vina parameters).
-- [`poses/`](poses/) — **182** top-ranked AutoDock Vina `exh=16` docked poses (`.pdbqt`) across all 7 bacterial MurC/MurD pockets (`<InChIKey>_<PocketID>.pdbqt`, plus `REF_AZ5595_*` and `REF_AZ8074_1H_*`), plus **`poses/controls/`** containing all **4 cognate redocked control poses** (`1P3D_ANP`, `7TI7_ADP`, `6X9N_Full_AZ5595`, `6X9F_Full_AZ8074_1H`).
-- [`data/mur_final_candidates_public.csv`](data/mur_final_candidates_public.csv) — Finalist CSV of all 15 purchasable (`VEND:YES`) dual-pocket hits + 2 reference controls.
+- [`ERRATA.md`](ERRATA.md) — **`v2.0` Self-Audit Erratum (`2026-12-25`):** `v1.0` retractions, `2.5–10.0 ns` explicit-water MD checkpoint table, force-field/shell/electrostatic caveats, and biochemical assay-interference controls.
+- [`receptors/`](receptors/) — All **12 prepared receptor `.pdbqt` files** (including Domain-3 grafted `6X9N_MurC_Pa_Full_rec.pdbqt` and `6X9F_MurC_Pa_Full_rec.pdbqt`), [`receptors/box_coordinates.json`](receptors/box_coordinates.json), and **`receptors/md_shell26_pdbs/`** (exact 3 starting 26 Å MD pocket-shell PDBs).
+- [`poses/`](poses/) — **182** `v1.0` docked poses (`.pdbqt`), **`poses/controls/`** (4 cognate redocked poses), **`poses/md_ligands_sdf/`** (**16** explicit-H starting `.sdf` structures preserving bond orders, stereo, and charge for every MD run), and **`poses/v2_hypotheses/`** (**6** exact `PC3D` MD starting poses + **28** 7-pocket 2D re-embed poses).
+- [`SHA256SUMS.txt`](SHA256SUMS.txt) — File-integrity SHA-256 checksum manifest across all repository data, receptors, poses, and docs.
+- [`data/mur_final_candidates_public.csv`](data/mur_final_candidates_public.csv) — Finalist CSV of all 15 `v1.0` hits + 2 reference controls, preserved intact with additive `v2_status` erratum columns.
+- [`data/mur_v2_openmm_10ns_audit.json`](data/mur_v2_openmm_10ns_audit.json) — Machine-readable `2.5 / 5.0 / 7.5 / 10.0 ns` explicit-water OpenMM RMSD checkpoint logs and protocol metadata for all 16 simulated complexes.
+- [`data/mur_v2_12m_hypotheses.csv`](data/mur_v2_12m_hypotheses.csv) — Full 12-pocket Vina scores, stereoisomer/protonation sensitivities, and caveats for the 3 unvalidated `12.03M`-screen computational hypotheses.
 - [`data/remediated_controls_report.json`](data/remediated_controls_report.json) — Machine-readable redocking RMSDs and full 12-pocket 1,002-compound enrichment control metrics.
-- [`data/final_24_audited.json`](data/final_24_audited.json) — Full 24-finalist JSON audit (3-seed Vina means/SDs, RDKit PAINS/Brenk/NIH checks, PubChem vendor status, and EuropePMC counts).
-- [`MUR_FINAL_SCREEN_REPORT.md`](MUR_FINAL_SCREEN_REPORT.md) — Detailed benchmark report and canonical SMILES/InChIKeys.
-- [`GITHUB_ISSUE_DRAFT.md`](GITHUB_ISSUE_DRAFT.md) — Concise summary drafted for the Open Source Antibiotics `murligase` repository.
+- [`data/final_24_audited.json`](data/final_24_audited.json) — Full 24-finalist `v1.0` JSON audit (3-seed Vina means/SDs, RDKit PAINS/Brenk/NIH checks, PubChem vendor status, and EuropePMC counts).
+- [`MUR_FINAL_SCREEN_REPORT.md`](MUR_FINAL_SCREEN_REPORT.md) — Detailed `v1.0` benchmark report and canonical SMILES/InChIKeys (superseded by [`ERRATA.md`](ERRATA.md)).
+- [`GITHUB_ISSUE_DRAFT.md`](GITHUB_ISSUE_DRAFT.md) — Original `v1.0` summary drafted for the Open Source Antibiotics `murligase` repository.
 - [`LICENSE`](LICENSE) — Creative Commons Attribution 4.0 International (CC BY 4.0).

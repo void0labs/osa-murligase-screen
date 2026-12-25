@@ -1,6 +1,8 @@
 # Open-Science Computational Enzymology Benchmark: Dual-Pocket MurC/MurD Ligase Screen
 
-**Date:** 2026-12-21  
+> **⚠️ `v2.0` Erratum (`2026-12-25`):** Computational dual-pocket predictions for **Empagliflozin**, **Nebivolol**, **CID 6914568**, and **Omarigliptin** are **withdrawn** after follow-up `10.0 ns` explicit-water MD (`OpenMM 8.6.1`) and `pH 7.4` protonation checks; **Gosogliptin** is marked **marginal / unresolved** (minor neutral species only; `+1` form pending), and the other 10 `v1.0` picks have no MD evidence (static docking only). See **[`ERRATA.md`](ERRATA.md)** for full `v2.0` checkpoint logs, methodological limitations, and additive CSV columns. The `2026-12-21` `v1.0` report below is preserved intact for provenance.
+
+**Date:** 2026-12-21 (`v1.0` baseline; superseded by [`ERRATA.md`](ERRATA.md) `v2.0`)  
 **Status:** **Post-Remediation Controls (3/4 Redocking `< 1.5 Å`; `2F00`/`7SY9` Clean AUROC `0.98–0.99`) -> 51,742-Compound Screen & AutoDock Vina `exh=16` Validation Complete**  
 **Repository Data Files:** `receptors/*.pdbqt` + `receptors/box_coordinates.json` (12 prepared receptors), `data/mur_final_candidates_public.csv`, `data/remediated_controls_report.json`, `data/final_24_audited.json`, `poses/*.pdbqt` (182 docked bacterial target poses)
 
